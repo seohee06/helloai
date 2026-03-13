@@ -1,20 +1,31 @@
 print("안녕하세요! 파이썬 공부를 시작합니다.")
 name = "서희"
 print(f"{name}님, 환영합니다!")
-import random
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.hunger = 50
+        self.happiness = 50
 
-target = random.randint(1, 100)
-count = 0
-print("🤖: 1부터 100 사이의 숫자를 생각했어. 맞춰봐!")
+    def feed(self):
+        self.hunger -= 10
+        print(f"🍚 {self.name}에게 밥을 줬습니다. (허기: {self.hunger})")
 
+    def play(self):
+        self.happiness += 10
+        self.hunger += 5
+        print(f"🎾 {self.name}과 놀았습니다. (행복도: {self.happiness})")
+
+    def status(self):
+        print(f"--- 📊 {self.name} 상태 ---")
+        print(f"허기: {self.hunger} | 행복도: {self.happiness}")
+
+my_pet = Pet("파이")
 while True:
-    guess = int(input("숫자 입력: "))
-    count += 1
+    print("\n1. 밥주기 2. 놀아주기 3. 상태확인 4. 종료")
+    choice = input("선택: ")
     
-    if guess == target:
-        print(f"🎉 정답이야! {count}번 만에 맞췄어. 대단한걸?")
-        break
-    elif guess < target:
-        print("⬆️ UP! 더 큰 숫자야.")
-    else:
-        print("⬇️ DOWN! 더 작은 숫자야.")
+    if choice == '1': my_pet.feed()
+    elif choice == '2': my_pet.play()
+    elif choice == '3': my_pet.status()
+    elif choice == '4': break
